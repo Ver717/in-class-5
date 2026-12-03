@@ -1,8 +1,8 @@
 """
 Gauss-Jordan Elimination Project Scaffold
 
-Name(s):
-Date:
+Name(s): James L., Hudson M., Xavier B., Nora P.
+Date: 12/2/2026
 
 Complete the functions below to implement the
 Gauss-Jordan elimination algorithm.
@@ -18,78 +18,38 @@ A = [
 ]
 """
 
-
-def print_matrix(A):
-    """
-    Print a matrix in a readable format.
-    """
-
+def print_matrix(A):                                          # Coded by James L.
     for row in A:
-        print(row)
+        newRow = []                                           # Creating blank table to hold A's values named newRow
+        for val in row:
+            newRow.append(val)                                # Each value found in A is added to variable newRow
+        print(newRow)                                         # Prints all values after finishing sorting
+    print("")                                                 # Creates line skip to seperate tables
 
-    print()
+def swap_rows(A, r1, r2):                                      # Coded by James L.
+    holder1 = A[r1]                                           # Place holder table to hold the row at r1
+    holder2 = A[r2]                                           # Place holder table to hold the row at r2
 
+    A[r1] = holder2                                           # Swaps row at r1 with row at r2
+    A[r2] = holder1                                           # Swaps row at r2 with row at r1
 
-def swap_rows(A, r1, r2):
-    """
-    Swap rows r1 and r2 in matrix A.
+def scale_row(A, row, scalar):                                # Coded by James L.
+    if scalar != 0 or None:                                   # Checks if scalar is = 0 or if a value was provided at all, if not the function will continue
+        for i in range(len(A[row])):                          # For every value in row of A, it will repeat
+            A[row][i] = A[row][i] * scalar                    # Multiplies a value in A by the scalar
+    else:                                                     # If scalar is = 0 or None, will respond with a error message and not scale the row
+        print("Error in scale_row: Scalar cannot be 0")
 
-    Example:
-        swap_rows(A, 0, 2)
-    """
-
-    # TODO: Implement this function
-   
-
-
-def scale_row(A, row, scalar):
-    """
-    Multiply every element in a row by scalar.
-
-    Example:
-        scale_row(A, 1, 3)
-
-    Note:
-        Scalar should not be zero.
-    """
-
-    # TODO: Implement this function
-   
-
-
-def add_multiple_row(A, source, target, scalar):
-    """
-    Add a multiple of one row to another row.
-
-    target_row = target_row + scalar * source_row
-
-    Example:
-        add_multiple_row(A, 0, 2, -3)
-
-    This corresponds to:
-
-        R3 <- R3 - 3R1
-    """
-
-    # TODO: Implement this function
+def add_multiple_row(A, source, target, scalar):              # Coded by James L.
+    for i in range(len(A[target])):                           # For every value in target of A, it will repeat
+        A[target][i] = A[target][i] + (A[source][i] * scalar) # Multiplies the value of A[source] by the scalar, and then adds it to the respective value of A[target]
     
-
-
-def find_pivot_row(A, start_row, column):
-    """
-    Return the index of a row containing a non-zero
-    pivot in the specified column.
-
-    Return None if no pivot exists.
-
-    Example:
-        row = find_pivot_row(A, 1, 1)
-    """
-
-    # TODO: Implement this function
+def find_pivot_row(A, start_row, column):                     # Coded by James L.             
+    for i in range(start_row, len(A)):                        # Will go through every row in A starting at the row at start_row
+        if abs(A[i][column]) > 0:                             # Searching for a value over 0 in the specified column
+            return i                                          # Found value > 0, returns row number
+        return None                                           # If no value > 0 is found, will return None
   
-
-
 def gauss_jordan(A):
     """
     Convert matrix A to Reduced Row-Echelon Form (RREF).
