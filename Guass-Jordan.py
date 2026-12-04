@@ -26,7 +26,7 @@ def print_matrix(A):                                          # Coded by James L
         print(newRow)                                         # Prints all values after finishing sorting
     print("")                                                 # Creates line skip to seperate tables
 
-def swap_rows(A, r1, r2):                                      # Coded by James L.
+def swap_rows(A, r1, r2):                                     # Coded by James L.
     holder1 = A[r1]                                           # Place holder table to hold the row at r1
     holder2 = A[r2]                                           # Place holder table to hold the row at r2
 
