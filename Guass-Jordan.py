@@ -91,18 +91,28 @@ def gauss_jordan(A):                                          # Coded by Hudson 
 
     return True
 
-
+#Nora
 def is_identity(A):
     """
     Return True if A is the identity matrix.
 
     Otherwise return False.
     """
-
+    
     n = len(A)
+    if n == 0: #check for matrix of size 0, can't be identity
+        return False
 
-    # TODO: Implement this function
-   
+    for r in range(n):
+        if len(A[r]) != n: #matrix is not square, cant be identity
+            return False
+        
+        for c in range(n):
+            expected = 1 if r == c else 0 #evaluates to one if on diagonal
+            if A[r][c] != expected:
+                return False
+
+    return True
 
 
 # --------------------------------------------------
@@ -119,6 +129,7 @@ def main():
     ]
 
     print_matrix(A1)
+    print(str(is_identity(A1)) + "\n");
 
     print("Test 2: General Matrix")
     A2 = [
