@@ -50,25 +50,44 @@ def find_pivot_row(A, start_row, column):                     # Coded by James L
             return i                                          # Found value > 0, returns row number
         return None                                           # If no value > 0 is found, will return None
   
-def gauss_jordan(A):
-    """
-    Convert matrix A to Reduced Row-Echelon Form (RREF).
-
-    Requirements:
-        - Use row swaps when necessary
-        - Scale pivot rows
-        - Eliminate above and below pivots
-        - Print each operation performed
-        - Detect singular matrices
-
-    Return:
-        True  if successful
-        False if matrix is singular
-    """
-
+def gauss_jordan(A):                                          # Coded by Hudson M.
+    FLOATFIX = 1e-9
     n = len(A)
 
-    # TODO: Implement the Gauss-Jordan algorithm
+    for col in range(n):
+        #find a row with a nonzero entry in this column
+        pivot_row = find_pivot_row(A, col, col)
+
+        #if no pivot available --> column has no pivot --> matrix is singular
+        if pivot_row is None:
+            return False
+
+        #swap the pivot row up to the diagonal if needed
+        if pivot_row != col:
+            swap_rows(A, col, pivot_row)
+            print_matrix(A)
+
+        #scale the pivot row so the pivot becomes 1
+        pivot = A[col][col]
+        if pivot != 1:
+            scale_row(A, col, 1 / pivot)
+            A[col][col] = 1                                   
+            for j in range(len(A[col])):        
+                if abs(A[col][j]) < FLOATFIX:
+                    A[col][j] = 0
+            print_matrix(A)
+
+        #eliminate this column in every other row (above AND below)
+        for r in range(n):
+            if r == col:
+                continue
+            factor = A[r][col]
+            if abs(factor) > FLOATFIX:
+                add_multiple_row(A, col, r, -factor)
+                for j in range(len(A[r])):
+                    if abs(A[r][j]) < FLOATFIX:
+                        A[r][j] = 0
+                print_matrix(A)
 
     return True
 
